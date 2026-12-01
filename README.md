@@ -104,7 +104,22 @@ APP_PORT=8080
 DATABASE_URL=postgres://rapc:rapc_dev_password@localhost:5433/rapc_dev?sslmode=disable
 ```
 
-**Note:** Never commit your `.env` file or expose production credentials in the repository.
+Load environment variables into your current shell session:
+
+```bash
+set -a
+source .env
+set +a
+```
+
+This exports all variables defined in `.env` to the environment, making them accessible to the Go application.
+
+**Note:**
+
+- Run these commands from the backend directory where `.env` is located.
+- You only need to load the environment variables once per terminal session.
+- Never commit `.env` or expose production credentials in the repository.
+- In production, configure environment variables through your deployment environment or secrets manager.
 
 ### 3. Start PostgreSQL
 
@@ -178,8 +193,20 @@ go mod download
 
 Run the application:
 
+**Option 1: Load environment variables separately**
+
 ```bash
+set -a
+source .env
+set +a
+
 go run ./cmd/api
+```
+
+**Option 2: Load environment variables and run the application in one command**
+
+```bash
+set -a && source .env && set +a && go run ./cmd/api
 ```
 
 The API server will be available at:
